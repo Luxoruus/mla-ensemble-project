@@ -8,7 +8,7 @@
       "use_fs": true,
       "aug": "smote"
     },
-    "artifact_path": "models\\ckd_service_best_pipeline.joblib",
+    "artifact_path": "models/ckd_service_best_pipeline.joblib",
     "raw_input_features": [
       {
         "name": "age",
@@ -171,7 +171,7 @@
       "use_fs": false,
       "aug": "none"
     },
-    "artifact_path": "models\\kidney_stone_service_best_pipeline.joblib",
+    "artifact_path": "models/kidney_stone_service_best_pipeline.joblib",
     "raw_input_features": [
       {
         "name": "gravity",
