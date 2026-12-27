@@ -1,0 +1,208 @@
+{
+  "ckd_service": {
+    "dataset": "D12_CKD_Raw",
+    "best_model": "AdaBoost",
+    "prep_config": {
+      "label": "S4: + Augmentation (smote)",
+      "use_fe": true,
+      "use_fs": true,
+      "aug": "smote"
+    },
+    "artifact_path": "models\\ckd_service_best_pipeline.joblib",
+    "raw_input_features": [
+      {
+        "name": "age",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "bp",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "sg",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "al",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "su",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "rbc",
+        "type": "categorical",
+        "allowed_values": [
+          "abnormal",
+          "normal"
+        ]
+      },
+      {
+        "name": "pc",
+        "type": "categorical",
+        "allowed_values": [
+          "abnormal",
+          "normal"
+        ]
+      },
+      {
+        "name": "pcc",
+        "type": "categorical",
+        "allowed_values": [
+          "notpresent",
+          "present"
+        ]
+      },
+      {
+        "name": "ba",
+        "type": "categorical",
+        "allowed_values": [
+          "notpresent",
+          "present"
+        ]
+      },
+      {
+        "name": "bgr",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "bu",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "sc",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "sod",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "pot",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "hemo",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "pcv",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "wc",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "rc",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "htn",
+        "type": "categorical",
+        "allowed_values": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "dm",
+        "type": "categorical",
+        "allowed_values": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "cad",
+        "type": "categorical",
+        "allowed_values": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "appet",
+        "type": "categorical",
+        "allowed_values": [
+          "good",
+          "poor"
+        ]
+      },
+      {
+        "name": "pe",
+        "type": "categorical",
+        "allowed_values": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "name": "ane",
+        "type": "categorical",
+        "allowed_values": [
+          "no",
+          "yes"
+        ]
+      }
+    ]
+  },
+  "kidney_stone_service": {
+    "dataset": "D14_Kidney_Stone",
+    "best_model": "AdaBoost",
+    "prep_config": {
+      "label": "S1: Clean Baseline",
+      "use_fe": false,
+      "use_fs": false,
+      "aug": "none"
+    },
+    "artifact_path": "models\\kidney_stone_service_best_pipeline.joblib",
+    "raw_input_features": [
+      {
+        "name": "gravity",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "ph",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "osmo",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "cond",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "urea",
+        "type": "numeric",
+        "allowed_values": null
+      },
+      {
+        "name": "calc",
+        "type": "numeric",
+        "allowed_values": null
+      }
+    ]
+  }
+}
