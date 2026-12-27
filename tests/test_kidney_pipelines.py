@@ -67,7 +67,7 @@ for path, patient in json.load(sys.stdin):
 def test_schema_matches_model_inputs(name, models):
     features = SCHEMA[name]["raw_input_features"]
     names = [f["name"] for f in features]
-    assert names == list(models[name].named_steps["fe"].feature_names_in_)
+    assert names == list(models[name].feature_names_in_)
     assert set(names) == set(SAMPLES[name])
     assert not any(n == "id" or n.startswith("Unnamed") for n in names)
     for feature in features:

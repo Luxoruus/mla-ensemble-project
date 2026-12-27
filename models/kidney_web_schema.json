@@ -1,7 +1,7 @@
 {
   "ckd_service": {
     "dataset": "D12_CKD_Raw",
-    "best_model": "AdaBoost",
+    "best_model": "Stacking",
     "prep_config": {
       "label": "S4: + Augmentation (smote)",
       "use_fe": true,
@@ -13,27 +13,52 @@
       {
         "name": "age",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": false,
+        "min": 0,
+        "max": 120
       },
       {
         "name": "bp",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Diastolic blood pressure",
+        "unit": "mm Hg",
+        "required": false,
+        "min": 40,
+        "max": 200
       },
       {
         "name": "sg",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine specific gravity",
+        "unit": "",
+        "required": false,
+        "min": 1.0,
+        "max": 1.04
       },
       {
         "name": "al",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine albumin grade",
+        "unit": "0-5",
+        "required": false,
+        "min": 0,
+        "max": 5
       },
       {
         "name": "su",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine sugar grade",
+        "unit": "0-5",
+        "required": false,
+        "min": 0,
+        "max": 5
       },
       {
         "name": "rbc",
@@ -41,7 +66,12 @@
         "allowed_values": [
           "abnormal",
           "normal"
-        ]
+        ],
+        "label": "Urine red blood cells",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "pc",
@@ -49,7 +79,12 @@
         "allowed_values": [
           "abnormal",
           "normal"
-        ]
+        ],
+        "label": "Pus cells",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "pcc",
@@ -57,7 +92,12 @@
         "allowed_values": [
           "notpresent",
           "present"
-        ]
+        ],
+        "label": "Pus cell clumps",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "ba",
@@ -65,52 +105,102 @@
         "allowed_values": [
           "notpresent",
           "present"
-        ]
+        ],
+        "label": "Bacteria",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "bgr",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Random blood glucose",
+        "unit": "mg/dL",
+        "required": false,
+        "min": 20,
+        "max": 600
       },
       {
         "name": "bu",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Blood urea",
+        "unit": "mg/dL",
+        "required": false,
+        "min": 1,
+        "max": 400
       },
       {
         "name": "sc",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Serum creatinine",
+        "unit": "mg/dL",
+        "required": false,
+        "min": 0.1,
+        "max": 80
       },
       {
         "name": "sod",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Sodium",
+        "unit": "mEq/L",
+        "required": false,
+        "min": 100,
+        "max": 180
       },
       {
         "name": "pot",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Potassium",
+        "unit": "mEq/L",
+        "required": false,
+        "min": 1.5,
+        "max": 10
       },
       {
         "name": "hemo",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Hemoglobin",
+        "unit": "g/dL",
+        "required": false,
+        "min": 3,
+        "max": 20
       },
       {
         "name": "pcv",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Packed cell volume",
+        "unit": "%",
+        "required": false,
+        "min": 9,
+        "max": 60
       },
       {
         "name": "wc",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "White blood cell count",
+        "unit": "cells/\u00b5L",
+        "required": false,
+        "min": 2000,
+        "max": 30000
       },
       {
         "name": "rc",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Red blood cell count",
+        "unit": "millions/\u00b5L",
+        "required": false,
+        "min": 2,
+        "max": 9
       },
       {
         "name": "htn",
@@ -118,7 +208,12 @@
         "allowed_values": [
           "no",
           "yes"
-        ]
+        ],
+        "label": "Hypertension",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "dm",
@@ -126,7 +221,12 @@
         "allowed_values": [
           "no",
           "yes"
-        ]
+        ],
+        "label": "Diabetes mellitus",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "cad",
@@ -134,7 +234,12 @@
         "allowed_values": [
           "no",
           "yes"
-        ]
+        ],
+        "label": "Coronary artery disease",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "appet",
@@ -142,7 +247,12 @@
         "allowed_values": [
           "good",
           "poor"
-        ]
+        ],
+        "label": "Appetite",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "pe",
@@ -150,7 +260,12 @@
         "allowed_values": [
           "no",
           "yes"
-        ]
+        ],
+        "label": "Pedal edema",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       },
       {
         "name": "ane",
@@ -158,13 +273,121 @@
         "allowed_values": [
           "no",
           "yes"
-        ]
+        ],
+        "label": "Anemia",
+        "unit": "",
+        "required": false,
+        "min": null,
+        "max": null
       }
-    ]
+    ],
+    "background_path": "models/ckd_xai_background.joblib",
+    "validation": {
+      "min_fields": 5,
+      "core_markers": [
+        "hemo",
+        "sc",
+        "sg",
+        "al",
+        "pcv",
+        "bu",
+        "htn"
+      ],
+      "min_core_markers": 2
+    },
+    "risk_bands": {
+      "moderate": 0.3,
+      "high": 0.7
+    },
+    "sample_presets": {
+      "healthy": {
+        "age": 35,
+        "bp": 70,
+        "sg": 1.025,
+        "al": 0,
+        "su": 0,
+        "rbc": "normal",
+        "pc": "normal",
+        "pcc": "notpresent",
+        "ba": "notpresent",
+        "bgr": 100,
+        "bu": 25,
+        "sc": 0.9,
+        "sod": 141,
+        "pot": 4.2,
+        "hemo": 15.5,
+        "pcv": 46,
+        "wc": 7500,
+        "rc": 5.2,
+        "htn": "no",
+        "dm": "no",
+        "cad": "no",
+        "appet": "good",
+        "pe": "no",
+        "ane": "no"
+      },
+      "high_risk": {
+        "age": 62,
+        "bp": 90,
+        "sg": 1.01,
+        "al": 3,
+        "su": 1,
+        "rbc": "abnormal",
+        "pc": "abnormal",
+        "pcc": "present",
+        "ba": "notpresent",
+        "bgr": 210,
+        "bu": 90,
+        "sc": 4.5,
+        "sod": 130,
+        "pot": 5.2,
+        "hemo": 9.2,
+        "pcv": 28,
+        "wc": 9800,
+        "rc": 3.4,
+        "htn": "yes",
+        "dm": "yes",
+        "cad": "no",
+        "appet": "poor",
+        "pe": "yes",
+        "ane": "yes"
+      }
+    },
+    "tuned_params": {
+      "rf": {
+        "max_depth": 4,
+        "min_samples_leaf": 1,
+        "n_estimators": 100
+      },
+      "xgb": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 150,
+        "subsample": 1.0
+      },
+      "gb": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 150
+      },
+      "lr": {
+        "C": 10.0
+      }
+    },
+    "metrics": {
+      "cv_f1": 0.9934,
+      "cv_auc": 0.9999,
+      "cv_logloss": 0.0297,
+      "test_acc": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "test_auc": 1.0,
+      "test_logloss": 0.0187
+    }
   },
   "kidney_stone_service": {
     "dataset": "D14_Kidney_Stone",
-    "best_model": "AdaBoost",
+    "best_model": "Calibrated AdaBoost",
     "prep_config": {
       "label": "S1: Clean Baseline",
       "use_fe": false,
@@ -176,33 +399,105 @@
       {
         "name": "gravity",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine specific gravity",
+        "unit": "",
+        "required": true,
+        "min": 1.0,
+        "max": 1.04
       },
       {
         "name": "ph",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine pH",
+        "unit": "",
+        "required": true,
+        "min": 4.0,
+        "max": 9.0
       },
       {
         "name": "osmo",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Osmolality",
+        "unit": "mOsm/kg",
+        "required": true,
+        "min": 50,
+        "max": 1400
       },
       {
         "name": "cond",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Conductivity",
+        "unit": "mS/cm",
+        "required": true,
+        "min": 1,
+        "max": 45
       },
       {
         "name": "urea",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine urea",
+        "unit": "mmol/L",
+        "required": true,
+        "min": 5,
+        "max": 700
       },
       {
         "name": "calc",
         "type": "numeric",
-        "allowed_values": null
+        "allowed_values": null,
+        "label": "Urine calcium",
+        "unit": "mmol/L",
+        "required": true,
+        "min": 0,
+        "max": 15
       }
-    ]
+    ],
+    "background_path": "models/kidney_stone_xai_background.joblib",
+    "validation": {
+      "min_fields": 6,
+      "core_markers": [],
+      "min_core_markers": 0
+    },
+    "risk_bands": {
+      "moderate": 0.3,
+      "high": 0.7
+    },
+    "sample_presets": {
+      "healthy": {
+        "gravity": 1.01,
+        "ph": 6.5,
+        "osmo": 400,
+        "cond": 17.0,
+        "urea": 170,
+        "calc": 1.5
+      },
+      "high_risk": {
+        "gravity": 1.028,
+        "ph": 5.3,
+        "osmo": 900,
+        "cond": 24.0,
+        "urea": 400,
+        "calc": 9.0
+      }
+    },
+    "tuned_params": {
+      "learning_rate": 1.0,
+      "n_estimators": 50
+    },
+    "metrics": {
+      "cv_f1": 0.8368,
+      "cv_auc": 0.9133,
+      "cv_logloss": 0.4321,
+      "test_acc": 0.7222,
+      "test_recall": 0.8889,
+      "test_f1": 0.7619,
+      "test_auc": 0.8395,
+      "test_logloss": 0.5434
+    }
   }
 }
