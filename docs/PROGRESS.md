@@ -1,75 +1,79 @@
 # Progress
 
 ## Current State
-- Phase: kidney track modeled, calibrated and explainable; ready for the web app (Phase 3).
-- Branch: `feat/kidney-xai-calibration`.
-- Status: verified on 2026-12-27, not yet committed.
-- Last verified commands (repo root, `.venv`, Python 3.12):
-  - `python -m src.kidney.train`: comparison tables, models, backgrounds, schema, SHAP PNGs.
-  - `pytest -v`: 68 passed.
-- Train and tests also passed on a scratch copy with Python 3.11 (floor and latest versions).
+- Phase: Run 2 complete (all disease models exported and unified in `src/diseases/`); next is the web app.
+- Branch: `feat/unified-web-app`.
+- Status: verified on 2026-12-28, not yet committed.
+- Tests: 175 passed (68 kidney, 107 new).
+- Last verified commands (repo root, `.venv`, Python 3.12, scikit-learn 1.10):
+  - `python -m src.{kidney,liver,heart,skin}.train`: models, backgrounds, web schemas.
+  - `python -m src.diseases.kidney_ranges` and `python -m src.diabetes.schema`.
+  - `pytest -q`: 175 passed.
 
 ## Completed Milestones
-- Kidney EDA, preparation ablation and 8-model benchmark (`src/kidney_modeling.ipynb`).
-- Step 1A: importable `src/kidney/` package, reproducible export, smoke tests.
-- Step 1B: calibrated model selection, SHAP (`xai.py`), validated inference (`service.py`).
+- Kidney EDA, benchmarks, importable package, calibration, SHAP and validated inference.
+- Run 2: `catboost` added; raw data copied to `data/raw/{liver,heart,skin}/`.
+- Run 2: `src/{liver,heart,skin}/` export 6 pipelines; `src/diabetes/` holds the v3 feature engineering.
+- Run 2: `src/diseases/` intake, contract, adapters, registry (`assess`) and one raw-input SHAP.
 
 ## Active Decisions & Gotchas
 
-### Served models (selected on repeated 5x3 CV only)
-| Service | Model | CV F1 | CV log-loss | Test acc | Test log-loss |
-|---|---|---|---|---|---|
-| `ckd_service` (D12) | Stacking RF+XGB+GB+LR | 0.9934 | 0.0297 | 1.0000 | 0.0187 |
-| `kidney_stone_service` (D14) | Sigmoid-calibrated AdaBoost | 0.8368 | 0.4321 | 0.7222 | 0.5434 |
+### Exported models (held-out test, at the served threshold)
+| Service | Model | Threshold | AUC | Recall | Precision | F1 |
+|---|---|---|---|---|---|---|
+| `liver_ilpd` (D6) | CatBoost | 0.754 | 0.824 | 0.667 | 0.947 | 0.783 |
+| `liver_bupa` (D5) | Extra Trees | 0.537 | 0.818 | 0.825 | 0.733 | 0.777 |
+| `liver_covid` (D7) | Random Subspace | > 0.5 | 0.963 | 0.919 | 0.934 | 0.927 |
+| `heart` | CatBoost | 0.50 | 0.930 | 0.931 | 0.905 | 0.918 |
+| `skin_lesion` (D15) | Logistic regression C=1 | 0.10 | 0.828 | 0.863 | 0.298 | 0.443 |
+| `skin_dermatology` (D16) | Extra Trees | argmax | acc 0.960 | | | macro 0.955 |
 
-- Rule: meet the CV F1 floor (D12: 0.99), stay within 0.01 of the best CV log-loss, then
-  highest CV F1. D14 XGBoost ties on log-loss (0.4318) but has lower F1.
-- Calibration wraps the whole pipeline, so it is never fitted on SMOTE samples.
-- D12 test patients: 29/30 healthy score < 0.05 (worst 0.181), 49/50 CKD > 0.95 (lowest 0.736).
-- D14 has n = 90: one healthy test patient scores 0.88. Present it as low confidence.
-- Probabilities reflect the datasets' class balance, not population prevalence.
+- CatBoost fits and reloads on scikit-learn 1.10 for D6 and Heart: no fallback was used.
+- Kidney models and metrics are unchanged (CKD stacking, calibrated AdaBoost for stones).
+- **D6 trade-off:** the Youden threshold misses 27/81 diseased test patients (5/81 at 0.5) and cuts
+  false alarms from 29/33 to 3/33. "low" reaches 0.754. Approved, but say so at the defense.
+- Bands (moderate / high): D6 0.754 / 0.825, D5 0.537 / 0.753, Heart 0.33 / 0.66, D15 0.10 / 0.40.
+- Only kidney is `calibrated`; the others are `model` probabilities.
 
-### Validation (`service.py`, rules stored in the schema)
-- D14: all 6 fields. D12: at least 5 fields, 2 of them among hemo, sc, sg, al, pcv, bu, htn.
-- Categoricals are stripped and lowercased; blank, "?" and "nan" mean missing.
-- Unknown field names, negative or non-numeric numbers raise `ValueError`.
-- Schema `min`/`max` are form hints and are not enforced.
-- Risk bands: low < 0.30 <= moderate < 0.70 <= high.
-- Sparse CKD input is weaker: on random 5-field subsets of healthy test patients, 14% were
-  "moderate" and 8% "high". The UI should ask for as many fields as possible.
+### Registry (`src/diseases/registry.py`)
+- `assess(patient, selected=None, explain=True)`; `ValueError` for impossible values or unknown keys.
+- `liver_covid` is opt-in: it runs only when listed in `selected`.
+- Warm latency, all 8 active services with SHAP: about 0.81 s. Call `warm_up()` at start-up.
+- Diabetes is `pending_model`. To plug it in, fit `src.diabetes.preprocessing.build_pipeline(clf)` and
+  save `models/diabetes_service_best_pipeline.joblib` plus a 50-row `diabetes_xai_background.joblib`
+  (without it there are predictions but no SHAP). Hamdi's notebook pipeline cannot be dropped in as is.
+- Diabetes requires age, sex and BMI (our choice); its 0.3 / 0.7 bands are placeholders.
 
-### SHAP
-- Raw form fields, probability space, 50-row background; missing fields are not explained.
-- Warm local explanation: about 0.3 s (CKD), 0.06 s (stone).
-- SHAP describes the model, not causality: e.g. higher osmolality and urea lower the D14 risk.
+### For the UI
+- Form keys are canonical (`alt`, `serum_albumin`, `blood_urea`...): see `intake.canonical_fields()`.
+- Explanation `feature` names are model-native; label them via `intake.model_features(service_id)`.
+- `probability`: class 1 (D7: HCC); for D16 the predicted class. D16 `prediction` is 1 to 6.
+- D16 and D7 `direction` means toward the predicted class (D16) or HCC (D7), not "risk".
+- Optional D16 `age` and other missing fields are listed in `missing_fields` on ready results too.
+- `sex="other"` skips D6, D7 and Heart.
+- Presets: `reference_rows[].patient` in each new schema. Heart's `fasting_glucose` there is a
+  stand-in (100 or 140) listed in `derived_fields`: the data only has the above-120 flag.
+- Merging rows from different services gives conflicting `alt`/`ast`/`alp` (D5 and D6 ranges differ
+  a lot), so a composite preset can raise out-of-range warnings.
+- D7 asks for survival time and vital status: it describes recorded cases, not new patients.
 
-### Environment
-- Committed `.joblib` files come from Python 3.12 and scikit-learn 1.10. On other versions
-  (including any 3.11 install), run `python -m src.kidney.train` first; do not commit that export.
-- macOS + Python 3.11 resolves to an xgboost that needs `brew install libomp`.
-- scikit-learn is capped below 1.14, which removes `LogisticRegression(C=...)`.
-
-### Data and notebook
-- D12 and D13 are the same 400 patients: never concatenate them. D13 is not served.
-- **Do not run notebook cell 15**: it overwrites the served models and schema with the
-  uncalibrated versions. Recover with `python -m src.kidney.train`.
-- `data/processed/d12_ckd_cleaned.csv` duplicates `d12_ckd_raw_cleaned.csv`.
+### Kidney and environment
+- D12 and D13 are the same 400 patients: never concatenate them. D14 has n = 90: low confidence.
+- **Do not run notebook cell 15** of `kidney_modeling.ipynb`: it overwrites the served kidney models.
+- `.joblib` files need Python 3.12 and these library versions; otherwise re-run the training modules.
+  Python 3.11 has not been tested with the Run 2 modules.
+- `handoff/` is gitignored; training no longer needs it.
 
 ## Blockers / Deferred Items
-- Waiting on teammates' disease models and schemas for the unified app.
+- Waiting on Hamdi: diabetes notebook has not been run and there is no model.
 
 ## Next Session Entry Point
-Phase 3: a pluggable FastAPI + HTML/Tailwind/HTMX scaffold, ready for teammates' models.
+Run 3: `src/web/`, a FastAPI + Tailwind/HTMX app with presets and offline assets.
 Read, in order:
 1. `CLAUDE.md`
-2. `src/kidney/service.py` (the contract a disease track exposes)
-3. `models/kidney_web_schema.json` (fields, labels, units, rules, presets)
-4. `src/kidney/xai.py` (explanation output format)
+2. `src/diseases/registry.py` and `contract.py` (entry point and result shape)
+3. `src/diseases/intake.py` (form fields)
+4. `models/*_web_schema.json` (ranges, thresholds, preset rows)
 
-Design notes:
-- Give each track the same shape: schema + `predict(payload, include_explanation)`, registered
-  in one place, with forms rendered from the schema.
-- Call `load_service(name)` for every service at start-up (cold load is slow the first time).
-- Map `ValueError` to a 422 form message. Pass only clinical fields in the payload.
-- Predictions are CPU-bound: use plain `def` routes so FastAPI runs them in its threadpool.
-- Show a "not a medical diagnosis" notice.
+Map `ValueError` to a 422 form message, use plain `def` routes (CPU-bound), and show a
+"not a medical diagnosis" notice.

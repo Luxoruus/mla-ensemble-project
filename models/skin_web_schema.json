@@ -1,0 +1,1028 @@
+{
+  "skin_lesion": {
+    "dataset": "D15_HAM10000",
+    "best_model": "Logistic Regression",
+    "probability_type": "model",
+    "artifact_path": "models/skin_lesion_service_best_pipeline.joblib",
+    "background_path": "models/skin_lesion_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "age",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": true,
+        "train_range": [
+          5,
+          85
+        ]
+      },
+      {
+        "name": "sex",
+        "type": "categorical",
+        "allowed_values": [
+          "female",
+          "male",
+          "unknown"
+        ],
+        "label": "Sex",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "localization",
+        "type": "categorical",
+        "allowed_values": [
+          "abdomen",
+          "acral",
+          "back",
+          "chest",
+          "ear",
+          "face",
+          "foot",
+          "genital",
+          "hand",
+          "lower extremity",
+          "neck",
+          "scalp",
+          "trunk",
+          "unknown",
+          "upper extremity"
+        ],
+        "label": "Lesion site",
+        "unit": "",
+        "required": true
+      }
+    ],
+    "threshold": 0.1,
+    "risk_bands": {
+      "moderate": 0.1,
+      "high": 0.4
+    },
+    "metrics": {
+      "test_auc": 0.8284,
+      "test_acc": 0.6593,
+      "test_recall": 0.8632,
+      "test_precision": 0.2975,
+      "test_f1": 0.4425
+    },
+    "reference_rows": [
+      {
+        "true_class": 0,
+        "probability": 0.044082660175826176,
+        "inputs": {
+          "age": 40,
+          "sex": "male",
+          "localization": "foot"
+        },
+        "patient": {
+          "age": 40,
+          "sex": "male",
+          "localization": "foot"
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 1,
+        "probability": 0.37834162425207674,
+        "inputs": {
+          "age": 85,
+          "sex": "female",
+          "localization": "lower extremity"
+        },
+        "patient": {
+          "age": 85,
+          "sex": "female",
+          "localization": "lower extremity"
+        },
+        "derived_fields": []
+      }
+    ]
+  },
+  "skin_dermatology": {
+    "dataset": "D16_Dermatology",
+    "best_model": "Extra Trees",
+    "probability_type": "model",
+    "artifact_path": "models/skin_dermatology_service_best_pipeline.joblib",
+    "background_path": "models/skin_dermatology_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "erythema",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Erythema",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "scaling",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Scaling",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "definite_borders",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Definite borders",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "itching",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Itching",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "koebner_phenomenon",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Koebner phenomenon",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "polygonal_papules",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Polygonal papules",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "follicular_papules",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Follicular papules",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "oral_mucosal_involvement",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Oral mucosal involvement",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "knee_and_elbow_involvement",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Knee and elbow involvement",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "scalp_involvement",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Scalp involvement",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "family_history",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Family history",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "melanin_incontinence",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Melanin incontinence",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "eosinophils_in_the_infiltrate",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2
+        ],
+        "label": "Eosinophils in the infiltrate",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "PNL_infiltrate",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Pnl infiltrate",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "fibrosis_of_the_papillary_dermis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Fibrosis of the papillary dermis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "exocytosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Exocytosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "acanthosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Acanthosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "hyperkeratosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Hyperkeratosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "parakeratosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Parakeratosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "clubbing_of_the_rete_ridges",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Clubbing of the rete ridges",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "elongation_of_the_rete_ridges",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Elongation of the rete ridges",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "thinning_of_the_suprapapillary_epidermis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Thinning of the suprapapillary epidermis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "spongiform_pustule",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Spongiform pustule",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "munro_microabcess",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Munro microabcess",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "focal_hypergranulosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Focal hypergranulosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "disappearance_of_the_granular_layer",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Disappearance of the granular layer",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "vacuolisation_and_damage_of_basal_layer",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Vacuolisation and damage of basal layer",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "spongiosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Spongiosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "saw-tooth_appearance_of_retes",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Saw-tooth appearance of retes",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "follicular_horn_plug",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Follicular horn plug",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "perifollicular_parakeratosis",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Perifollicular parakeratosis",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "inflammatory_monoluclear_inflitrate",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Inflammatory monoluclear inflitrate",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "band-like_infiltrate",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "Band-like infiltrate",
+        "unit": "grade",
+        "required": true
+      },
+      {
+        "name": "age",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": false,
+        "train_range": [
+          0,
+          75
+        ]
+      }
+    ],
+    "threshold": 0.5,
+    "risk_bands": null,
+    "metrics": {
+      "test_acc": 0.9595,
+      "test_f1_macro": 0.9545
+    },
+    "reference_rows": [
+      {
+        "true_class": 0,
+        "probability": 0.9901666666666665,
+        "inputs": {
+          "erythema": 3,
+          "scaling": 3,
+          "definite_borders": 3,
+          "itching": 3,
+          "koebner_phenomenon": 3,
+          "polygonal_papules": 0,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 3,
+          "scalp_involvement": 3,
+          "family_history": 1,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 1,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 0,
+          "acanthosis": 2,
+          "hyperkeratosis": 1,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 2,
+          "elongation_of_the_rete_ridges": 2,
+          "thinning_of_the_suprapapillary_epidermis": 2,
+          "spongiform_pustule": 2,
+          "munro_microabcess": 2,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 1,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 0,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 42
+        },
+        "patient": {
+          "erythema": 3,
+          "scaling": 3,
+          "definite_borders": 3,
+          "itching": 3,
+          "koebner_phenomenon": 3,
+          "polygonal_papules": 0,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 3,
+          "scalp_involvement": 3,
+          "family_history": 1,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 1,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 0,
+          "acanthosis": 2,
+          "hyperkeratosis": 1,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 2,
+          "elongation_of_the_rete_ridges": 2,
+          "thinning_of_the_suprapapillary_epidermis": 2,
+          "spongiform_pustule": 2,
+          "munro_microabcess": 2,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 1,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 0,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 42
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 1,
+        "probability": 0.6081384233011318,
+        "inputs": {
+          "erythema": 3,
+          "scaling": 2,
+          "definite_borders": 2,
+          "itching": 2,
+          "koebner_phenomenon": 0,
+          "polygonal_papules": 0,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 2,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 3,
+          "acanthosis": 3,
+          "hyperkeratosis": 3,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 2,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 1,
+          "perifollicular_parakeratosis": 1,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 43
+        },
+        "patient": {
+          "erythema": 3,
+          "scaling": 2,
+          "definite_borders": 2,
+          "itching": 2,
+          "koebner_phenomenon": 0,
+          "polygonal_papules": 0,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 2,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 3,
+          "acanthosis": 3,
+          "hyperkeratosis": 3,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 2,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 1,
+          "perifollicular_parakeratosis": 1,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 43
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 2,
+        "probability": 0.99,
+        "inputs": {
+          "erythema": 3,
+          "scaling": 1,
+          "definite_borders": 2,
+          "itching": 3,
+          "koebner_phenomenon": 2,
+          "polygonal_papules": 2,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 2,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 2,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 2,
+          "acanthosis": 2,
+          "hyperkeratosis": 0,
+          "parakeratosis": 1,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 2,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 2,
+          "spongiosis": 0,
+          "saw-tooth_appearance_of_retes": 2,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 3,
+          "band-like_infiltrate": 3,
+          "age": 16
+        },
+        "patient": {
+          "erythema": 3,
+          "scaling": 1,
+          "definite_borders": 2,
+          "itching": 3,
+          "koebner_phenomenon": 2,
+          "polygonal_papules": 2,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 2,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 2,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 2,
+          "acanthosis": 2,
+          "hyperkeratosis": 0,
+          "parakeratosis": 1,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 2,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 2,
+          "spongiosis": 0,
+          "saw-tooth_appearance_of_retes": 2,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 3,
+          "band-like_infiltrate": 3,
+          "age": 16
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 3,
+        "probability": 0.826400576986789,
+        "inputs": {
+          "erythema": 2,
+          "scaling": 1,
+          "definite_borders": 1,
+          "itching": 0,
+          "koebner_phenomenon": 1,
+          "polygonal_papules": 0,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 3,
+          "acanthosis": 2,
+          "hyperkeratosis": 0,
+          "parakeratosis": 0,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 2,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 12
+        },
+        "patient": {
+          "erythema": 2,
+          "scaling": 1,
+          "definite_borders": 1,
+          "itching": 0,
+          "koebner_phenomenon": 1,
+          "polygonal_papules": 0,
+          "follicular_papules": 0,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 3,
+          "acanthosis": 2,
+          "hyperkeratosis": 0,
+          "parakeratosis": 0,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 2,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 12
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 4,
+        "probability": 0.8971024531024532,
+        "inputs": {
+          "erythema": 2,
+          "scaling": 2,
+          "definite_borders": 2,
+          "itching": 1,
+          "koebner_phenomenon": 0,
+          "polygonal_papules": 0,
+          "follicular_papules": 2,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 3,
+          "exocytosis": 1,
+          "acanthosis": 3,
+          "hyperkeratosis": 2,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 2,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 0,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 46
+        },
+        "patient": {
+          "erythema": 2,
+          "scaling": 2,
+          "definite_borders": 2,
+          "itching": 1,
+          "koebner_phenomenon": 0,
+          "polygonal_papules": 0,
+          "follicular_papules": 2,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 0,
+          "scalp_involvement": 0,
+          "family_history": 0,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 3,
+          "exocytosis": 1,
+          "acanthosis": 3,
+          "hyperkeratosis": 2,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 2,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 0,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 0,
+          "perifollicular_parakeratosis": 0,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 46
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 5,
+        "probability": 0.692369658119658,
+        "inputs": {
+          "erythema": 3,
+          "scaling": 2,
+          "definite_borders": 0,
+          "itching": 1,
+          "koebner_phenomenon": 0,
+          "polygonal_papules": 0,
+          "follicular_papules": 2,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 1,
+          "scalp_involvement": 0,
+          "family_history": 1,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 1,
+          "acanthosis": 2,
+          "hyperkeratosis": 1,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 3,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 1,
+          "perifollicular_parakeratosis": 2,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 12
+        },
+        "patient": {
+          "erythema": 3,
+          "scaling": 2,
+          "definite_borders": 0,
+          "itching": 1,
+          "koebner_phenomenon": 0,
+          "polygonal_papules": 0,
+          "follicular_papules": 2,
+          "oral_mucosal_involvement": 0,
+          "knee_and_elbow_involvement": 1,
+          "scalp_involvement": 0,
+          "family_history": 1,
+          "melanin_incontinence": 0,
+          "eosinophils_in_the_infiltrate": 0,
+          "PNL_infiltrate": 0,
+          "fibrosis_of_the_papillary_dermis": 0,
+          "exocytosis": 1,
+          "acanthosis": 2,
+          "hyperkeratosis": 1,
+          "parakeratosis": 2,
+          "clubbing_of_the_rete_ridges": 0,
+          "elongation_of_the_rete_ridges": 0,
+          "thinning_of_the_suprapapillary_epidermis": 0,
+          "spongiform_pustule": 0,
+          "munro_microabcess": 0,
+          "focal_hypergranulosis": 0,
+          "disappearance_of_the_granular_layer": 0,
+          "vacuolisation_and_damage_of_basal_layer": 0,
+          "spongiosis": 3,
+          "saw-tooth_appearance_of_retes": 0,
+          "follicular_horn_plug": 1,
+          "perifollicular_parakeratosis": 2,
+          "inflammatory_monoluclear_inflitrate": 2,
+          "band-like_infiltrate": 0,
+          "age": 12
+        },
+        "derived_fields": []
+      }
+    ],
+    "classes": [
+      "Psoriasis",
+      "Seborrheic dermatitis",
+      "Lichen planus",
+      "Pityriasis rosea",
+      "Chronic dermatitis",
+      "Pityriasis rubra pilaris"
+    ]
+  }
+}
