@@ -1,0 +1,221 @@
+{
+  "heart": {
+    "dataset": "D1-D3",
+    "best_model": "CatBoost",
+    "probability_type": "model",
+    "artifact_path": "models/heart_service_best_pipeline.joblib",
+    "background_path": "models/heart_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "age",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": true,
+        "train_range": [
+          29,
+          77
+        ]
+      },
+      {
+        "name": "sex",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Sex (0 female, 1 male)",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "chest_pain",
+        "type": "categorical",
+        "allowed_values": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "label": "Chest pain type (1 typical, 2 atypical, 3 non-anginal, 4 none)",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "resting_bp",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Resting systolic blood pressure",
+        "unit": "mm Hg",
+        "required": true,
+        "train_range": [
+          92,
+          200
+        ]
+      },
+      {
+        "name": "cholesterol",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Serum cholesterol",
+        "unit": "mg/dL",
+        "required": false,
+        "train_range": [
+          85,
+          603
+        ]
+      },
+      {
+        "name": "fasting_bs",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Fasting blood sugar above 120 mg/dL",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "resting_ecg",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1,
+          2
+        ],
+        "label": "Resting ECG (0 normal, 1 ST-T abnormality, 2 LV hypertrophy)",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "max_hr",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Maximum heart rate",
+        "unit": "bpm",
+        "required": true,
+        "train_range": [
+          60,
+          202
+        ]
+      },
+      {
+        "name": "exercise_angina",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Exercise-induced angina",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "oldpeak",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "ST depression induced by exercise",
+        "unit": "mm",
+        "required": true,
+        "train_range": [
+          -2.6,
+          5.6
+        ]
+      },
+      {
+        "name": "st_slope",
+        "type": "categorical",
+        "allowed_values": [
+          1,
+          2,
+          3
+        ],
+        "label": "Peak exercise ST slope (1 up, 2 flat, 3 down)",
+        "unit": "",
+        "required": true
+      }
+    ],
+    "threshold": 0.5,
+    "risk_bands": {
+      "moderate": 0.33,
+      "high": 0.66
+    },
+    "metrics": {
+      "test_auc": 0.9297,
+      "test_acc": 0.9076,
+      "test_recall": 0.9314,
+      "test_precision": 0.9048,
+      "test_f1": 0.9179
+    },
+    "reference_rows": [
+      {
+        "true_class": 0,
+        "probability": 0.06362799365098573,
+        "inputs": {
+          "age": 44,
+          "sex": 0,
+          "chest_pain": 4,
+          "resting_bp": 120,
+          "cholesterol": 218,
+          "fasting_bs": 0,
+          "resting_ecg": 1,
+          "max_hr": 115,
+          "exercise_angina": 0,
+          "oldpeak": 0,
+          "st_slope": 1
+        },
+        "patient": {
+          "age": 44,
+          "sex": "female",
+          "chest_pain": 4,
+          "systolic_bp": 120,
+          "total_cholesterol": 218,
+          "fasting_glucose": 100,
+          "resting_ecg": 1,
+          "max_hr": 115,
+          "exercise_angina": 0,
+          "oldpeak": 0,
+          "st_slope": 1
+        },
+        "derived_fields": [
+          "fasting_glucose"
+        ]
+      },
+      {
+        "true_class": 1,
+        "probability": 0.8890675410493238,
+        "inputs": {
+          "age": 49,
+          "sex": 1,
+          "chest_pain": 4,
+          "resting_bp": 150,
+          "cholesterol": 222,
+          "fasting_bs": 0,
+          "resting_ecg": 0,
+          "max_hr": 122,
+          "exercise_angina": 0,
+          "oldpeak": 2,
+          "st_slope": 2
+        },
+        "patient": {
+          "age": 49,
+          "sex": "male",
+          "chest_pain": 4,
+          "systolic_bp": 150,
+          "total_cholesterol": 222,
+          "fasting_glucose": 100,
+          "resting_ecg": 0,
+          "max_hr": 122,
+          "exercise_angina": 0,
+          "oldpeak": 2,
+          "st_slope": 2
+        },
+        "derived_fields": [
+          "fasting_glucose"
+        ]
+      }
+    ]
+  }
+}

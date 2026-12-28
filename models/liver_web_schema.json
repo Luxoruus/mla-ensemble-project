@@ -1,0 +1,557 @@
+{
+  "liver_ilpd": {
+    "dataset": "D6_ILPD",
+    "best_model": "CatBoost",
+    "probability_type": "model",
+    "artifact_path": "models/liver_ilpd_service_best_pipeline.joblib",
+    "background_path": "models/liver_ilpd_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "Age",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": true,
+        "train_range": [
+          4,
+          90
+        ]
+      },
+      {
+        "name": "Gender",
+        "type": "categorical",
+        "allowed_values": [
+          "Female",
+          "Male"
+        ],
+        "label": "Sex",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "Total_Bilirubin",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Total bilirubin",
+        "unit": "mg/dL",
+        "required": true,
+        "train_range": [
+          0.4,
+          75
+        ]
+      },
+      {
+        "name": "Direct_Bilirubin",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Direct bilirubin",
+        "unit": "mg/dL",
+        "required": true,
+        "train_range": [
+          0.1,
+          18.3
+        ]
+      },
+      {
+        "name": "Alkaline_Phosphotase",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Alkaline phosphatase",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          75,
+          2110
+        ]
+      },
+      {
+        "name": "Alamine_Aminotransferase",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "ALT",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          10,
+          2000
+        ]
+      },
+      {
+        "name": "Aspartate_Aminotransferase",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "AST",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          10,
+          4929
+        ]
+      },
+      {
+        "name": "Total_Protiens",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Total protein",
+        "unit": "g/dL",
+        "required": true,
+        "train_range": [
+          2.8,
+          9.6
+        ]
+      },
+      {
+        "name": "Albumin",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Serum albumin",
+        "unit": "g/dL",
+        "required": true,
+        "train_range": [
+          1,
+          5.5
+        ]
+      },
+      {
+        "name": "Albumin_and_Globulin_Ratio",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Albumin/globulin ratio",
+        "unit": "",
+        "required": false,
+        "train_range": [
+          0.3,
+          2.5
+        ]
+      }
+    ],
+    "threshold": 0.7539228420102014,
+    "risk_bands": {
+      "moderate": 0.7539228420102014,
+      "high": 0.8246878687291245
+    },
+    "metrics": {
+      "test_auc": 0.8242,
+      "test_acc": 0.7368,
+      "test_recall": 0.6667,
+      "test_precision": 0.9474,
+      "test_f1": 0.7826
+    },
+    "reference_rows": [
+      {
+        "true_class": 0,
+        "probability": 0.6153304224793728,
+        "inputs": {
+          "Age": 13,
+          "Gender": "Male",
+          "Total_Bilirubin": 0.6,
+          "Direct_Bilirubin": 0.1,
+          "Alkaline_Phosphotase": 320,
+          "Alamine_Aminotransferase": 28,
+          "Aspartate_Aminotransferase": 56,
+          "Total_Protiens": 7.2,
+          "Albumin": 3.6,
+          "Albumin_and_Globulin_Ratio": 1
+        },
+        "patient": {
+          "age": 13,
+          "sex": "male",
+          "total_bilirubin": 0.6,
+          "direct_bilirubin": 0.1,
+          "alp": 320,
+          "alt": 28,
+          "ast": 56,
+          "total_protein": 7.2,
+          "serum_albumin": 3.6,
+          "albumin_globulin_ratio": 1
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 1,
+        "probability": 0.9137067964689441,
+        "inputs": {
+          "Age": 47,
+          "Gender": "Female",
+          "Total_Bilirubin": 3,
+          "Direct_Bilirubin": 1.5,
+          "Alkaline_Phosphotase": 292,
+          "Alamine_Aminotransferase": 64,
+          "Aspartate_Aminotransferase": 67,
+          "Total_Protiens": 5.6,
+          "Albumin": 1.8,
+          "Albumin_and_Globulin_Ratio": 0.47
+        },
+        "patient": {
+          "age": 47,
+          "sex": "female",
+          "total_bilirubin": 3,
+          "direct_bilirubin": 1.5,
+          "alp": 292,
+          "alt": 64,
+          "ast": 67,
+          "total_protein": 5.6,
+          "serum_albumin": 1.8,
+          "albumin_globulin_ratio": 0.47
+        },
+        "derived_fields": []
+      }
+    ],
+    "oof_sensitivity": 0.56,
+    "oof_specificity": 0.8244
+  },
+  "liver_bupa": {
+    "dataset": "D5_BUPA",
+    "best_model": "Extra Trees",
+    "probability_type": "model",
+    "artifact_path": "models/liver_bupa_service_best_pipeline.joblib",
+    "background_path": "models/liver_bupa_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "mcv",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Mean corpuscular volume",
+        "unit": "fL",
+        "required": true,
+        "train_range": [
+          65,
+          103
+        ]
+      },
+      {
+        "name": "alkphos",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Alkaline phosphatase",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          23,
+          134
+        ]
+      },
+      {
+        "name": "sgpt",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "ALT (SGPT)",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          4,
+          155
+        ]
+      },
+      {
+        "name": "sgot",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "AST (SGOT)",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          8,
+          78
+        ]
+      },
+      {
+        "name": "gammagt",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Gamma-GT",
+        "unit": "IU/L",
+        "required": true,
+        "train_range": [
+          5,
+          297
+        ]
+      },
+      {
+        "name": "drinks",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Alcohol per day",
+        "unit": "half-pints",
+        "required": true,
+        "train_range": [
+          0,
+          16
+        ]
+      }
+    ],
+    "threshold": 0.5372930363766639,
+    "risk_bands": {
+      "moderate": 0.5372930363766639,
+      "high": 0.753032734134613
+    },
+    "metrics": {
+      "test_auc": 0.8181,
+      "test_acc": 0.7246,
+      "test_recall": 0.825,
+      "test_precision": 0.7333,
+      "test_f1": 0.7765
+    },
+    "reference_rows": [
+      {
+        "true_class": 0,
+        "probability": 0.34375489360716815,
+        "inputs": {
+          "mcv": 91,
+          "alkphos": 67,
+          "sgpt": 32,
+          "sgot": 26,
+          "gammagt": 13,
+          "drinks": 1
+        },
+        "patient": {
+          "mcv": 91,
+          "alp": 67,
+          "alt": 32,
+          "ast": 26,
+          "gammagt": 13,
+          "drinks": 1
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 1,
+        "probability": 0.6924399500151971,
+        "inputs": {
+          "mcv": 89,
+          "alkphos": 51,
+          "sgpt": 41,
+          "sgot": 22,
+          "gammagt": 48,
+          "drinks": 2
+        },
+        "patient": {
+          "mcv": 89,
+          "alp": 51,
+          "alt": 41,
+          "ast": 22,
+          "gammagt": 48,
+          "drinks": 2
+        },
+        "derived_fields": []
+      }
+    ],
+    "oof_sensitivity": 0.8302,
+    "oof_specificity": 0.6106
+  },
+  "liver_covid": {
+    "dataset": "D7_COVID",
+    "best_model": "Random Subspace",
+    "probability_type": "model",
+    "artifact_path": "models/liver_covid_service_best_pipeline.joblib",
+    "background_path": "models/liver_covid_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "Year",
+        "type": "categorical",
+        "allowed_values": [
+          "Prepandemic",
+          "Pandemic"
+        ],
+        "label": "Diagnosis period",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "Month",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Diagnosis month",
+        "unit": "1-12",
+        "required": true,
+        "train_range": [
+          1,
+          12
+        ]
+      },
+      {
+        "name": "Mode_Presentation",
+        "type": "categorical",
+        "allowed_values": [
+          "Incidental",
+          "Surveillance",
+          "Symptomatic"
+        ],
+        "label": "Mode of presentation",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "Age",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": true,
+        "train_range": [
+          27,
+          96
+        ]
+      },
+      {
+        "name": "Gender",
+        "type": "categorical",
+        "allowed_values": [
+          "F",
+          "M"
+        ],
+        "label": "Sex",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "Size",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Tumour size",
+        "unit": "mm",
+        "required": false,
+        "train_range": [
+          10,
+          220
+        ]
+      },
+      {
+        "name": "Treatment_grps",
+        "type": "categorical",
+        "allowed_values": [
+          "Ablation",
+          "Medical",
+          "OLTx",
+          "Resection",
+          "SIRT",
+          "Supportive care",
+          "TACE"
+        ],
+        "label": "Treatment",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "Survival_fromMDM",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Survival since multidisciplinary meeting",
+        "unit": "months",
+        "required": true,
+        "train_range": [
+          0,
+          32.73
+        ]
+      },
+      {
+        "name": "Alive_Dead",
+        "type": "categorical",
+        "allowed_values": [
+          "Alive",
+          "Dead"
+        ],
+        "label": "Vital status",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "PS",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "ECOG performance status",
+        "unit": "0-4",
+        "required": false,
+        "train_range": [
+          0,
+          4
+        ]
+      },
+      {
+        "name": "Prev_known_cirrhosis",
+        "type": "categorical",
+        "allowed_values": [
+          "N",
+          "Y"
+        ],
+        "label": "Previously known cirrhosis",
+        "unit": "",
+        "required": false
+      }
+    ],
+    "threshold": 0.5000000000000001,
+    "risk_bands": null,
+    "metrics": {
+      "test_auc": 0.9628,
+      "test_acc": 0.9,
+      "test_recall": 0.9194,
+      "test_precision": 0.9344,
+      "test_f1": 0.9268
+    },
+    "reference_rows": [
+      {
+        "true_class": 0,
+        "probability": 0.29,
+        "inputs": {
+          "Year": "Pandemic",
+          "Month": 6,
+          "Mode_Presentation": "Symptomatic",
+          "Age": 62,
+          "Gender": "M",
+          "Size": 34,
+          "Treatment_grps": "Medical",
+          "Survival_fromMDM": 15.37,
+          "Alive_Dead": "Alive",
+          "PS": 1,
+          "Prev_known_cirrhosis": "Y"
+        },
+        "patient": {
+          "diagnosis_period": "Pandemic",
+          "diagnosis_month": 6,
+          "mode_presentation": "Symptomatic",
+          "age": 62,
+          "sex": "male",
+          "tumour_size": 34,
+          "treatment": "Medical",
+          "survival_from_mdm": 15.37,
+          "vital_status": "Alive",
+          "performance_status": 1,
+          "known_cirrhosis": "Y"
+        },
+        "derived_fields": []
+      },
+      {
+        "true_class": 1,
+        "probability": 0.915,
+        "inputs": {
+          "Year": "Pandemic",
+          "Month": 11,
+          "Mode_Presentation": "Symptomatic",
+          "Age": 52,
+          "Gender": "M",
+          "Size": 220,
+          "Treatment_grps": "SIRT",
+          "Survival_fromMDM": 10.03,
+          "Alive_Dead": "Alive",
+          "PS": 0,
+          "Prev_known_cirrhosis": "N"
+        },
+        "patient": {
+          "diagnosis_period": "Pandemic",
+          "diagnosis_month": 11,
+          "mode_presentation": "Symptomatic",
+          "age": 52,
+          "sex": "male",
+          "tumour_size": 220,
+          "treatment": "SIRT",
+          "survival_from_mdm": 10.03,
+          "vital_status": "Alive",
+          "performance_status": 0,
+          "known_cirrhosis": "N"
+        },
+        "derived_fields": []
+      }
+    ]
+  }
+}

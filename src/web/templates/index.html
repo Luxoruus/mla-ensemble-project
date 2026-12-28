@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="masthead">
+  <div>
+    <h1>Multi-Disease Decision Support</h1>
+    <p>One patient profile · five disease tracks · ensemble models with SHAP explanations</p>
+  </div>
+  <nav class="presets" aria-label="Example patients">
+    <span class="presets-title">Load example</span>
+    {% for item in presets %}
+    <a class="preset" href="/preset/{{ item.slug }}" title="{{ item.summary }}"
+       hx-get="/preset/{{ item.slug }}" hx-target="#intake" hx-swap="outerHTML">{{ item.title }}</a>
+    {% endfor %}
+    <a class="preset preset-clear" href="/">Clear</a>
+  </nav>
+</header>
+<main class="layout">
+  <section class="intake-pane" aria-label="Patient intake">
+    {% include "partials/form.html" %}
+  </section>
+  <section class="results-pane" id="results-pane" aria-label="Assessment results" aria-live="polite">
+    <div id="results">{% include "partials/results.html" %}</div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,217 @@
+{
+  "diabetes": {
+    "dataset": "DB1-DB4 (v3 harmonization)",
+    "best_model": null,
+    "probability_type": "model",
+    "artifact_path": "models/diabetes_service_best_pipeline.joblib",
+    "background_path": "models/diabetes_xai_background.joblib",
+    "raw_input_features": [
+      {
+        "name": "age",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Age",
+        "unit": "years",
+        "required": true
+      },
+      {
+        "name": "sex",
+        "type": "categorical",
+        "allowed_values": [
+          "Female",
+          "Male",
+          "Other"
+        ],
+        "label": "Sex",
+        "unit": "",
+        "required": true
+      },
+      {
+        "name": "smoking_history",
+        "type": "categorical",
+        "allowed_values": [
+          "Never",
+          "Former",
+          "Current",
+          "Ever",
+          "Unknown"
+        ],
+        "label": "Smoking history",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "bmi",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Body mass index",
+        "unit": "kg/m2",
+        "required": true
+      },
+      {
+        "name": "waist_hip_ratio",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Waist/hip ratio",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "hypertension",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Hypertension",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "heart_disease",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Heart disease",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "stroke",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Previous stroke",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "phys_activity",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Physically active",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "diff_walk",
+        "type": "categorical",
+        "allowed_values": [
+          0,
+          1
+        ],
+        "label": "Difficulty walking",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "gen_hlth",
+        "type": "categorical",
+        "allowed_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "General health (1 excellent, 5 poor)",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "pregnancies",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Pregnancies",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "diabetes_pedigree",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Diabetes pedigree score",
+        "unit": "",
+        "required": false
+      },
+      {
+        "name": "systolic_bp",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Systolic blood pressure",
+        "unit": "mm Hg",
+        "required": false
+      },
+      {
+        "name": "diastolic_bp",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Diastolic blood pressure",
+        "unit": "mm Hg",
+        "required": false
+      },
+      {
+        "name": "glucose",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Blood glucose",
+        "unit": "mg/dL",
+        "required": false
+      },
+      {
+        "name": "insulin",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Insulin",
+        "unit": "\u00b5U/mL",
+        "required": false
+      },
+      {
+        "name": "skin_thickness",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Triceps skin fold",
+        "unit": "mm",
+        "required": false
+      },
+      {
+        "name": "total_chol",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Total cholesterol",
+        "unit": "mg/dL",
+        "required": false
+      },
+      {
+        "name": "hdl",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "HDL cholesterol",
+        "unit": "mg/dL",
+        "required": false
+      },
+      {
+        "name": "chol_hdl_ratio",
+        "type": "numeric",
+        "allowed_values": null,
+        "label": "Cholesterol/HDL ratio",
+        "unit": "",
+        "required": false
+      }
+    ],
+    "threshold": 0.5,
+    "risk_bands": {
+      "moderate": 0.3,
+      "high": 0.7
+    },
+    "metrics": null,
+    "reference_rows": []
+  }
+}
