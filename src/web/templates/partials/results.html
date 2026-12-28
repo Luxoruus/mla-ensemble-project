@@ -1,0 +1,25 @@
+{% from "partials/card.html" import card %}
+{% if errors %}
+<div class="alert" role="alert" data-invalid="{{ errors['items'] | map(attribute='field') | join(',') }}">
+  <strong>{{ errors.title }}</strong>
+  {% if errors.hint %}<p>{{ errors.hint }}</p>{% endif %}
+  {% if errors['items'] %}
+  <ul>{% for item in errors['items'] %}<li><b>{{ item.label }}</b> {{ item.message }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% elif results %}
+<div class="summary">
+  <div><b>{{ results.ready }}</b><span>evaluated</span></div>
+  <div><b>{{ results.skipped }}</b><span>skipped</span></div>
+  <div><b>{{ results.pending }}</b><span>pending</span></div>
+  <div><b>{{ results.elapsed_ms }} ms</b><span>total, with SHAP</span></div>
+</div>
+<div class="cards">
+  {% for c in results.cards %}{{ card(c) }}{% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h2>No assessment yet</h2>
+  <p>Fill in the patient profile or load an example, then press <strong>Run Multi-Disease Assessment</strong>.</p>
+</div>
+{% endif %}

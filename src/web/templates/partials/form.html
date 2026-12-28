@@ -1,0 +1,75 @@
+{% from "partials/field.html" import field %}
+<form id="intake" method="post" action="/assess" autocomplete="off" novalidate
+      data-zero-missing="{{ form.zero_missing }}"
+      hx-post="/assess" hx-target="#results" hx-swap="innerHTML"
+      hx-indicator="#run-indicator" hx-disabled-elt="#run-button">
+
+  {% if preset %}
+  <div class="preset-notice" role="status">
+    <strong>{{ notice }}</strong>
+    <span>{{ preset.title }}: {{ preset.summary }}</span>
+    {% if preset.notes %}
+    <ul>{% for note in preset.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <fieldset class="panel profile">
+    <legend>Shared Patient Profile</legend>
+    <p class="panel-note">Entered once and sent to every service that uses it.</p>
+    <div class="fields">
+      {% for f in form.shared %}{{ field(f) }}{% endfor %}
+    </div>
+  </fieldset>
+
+  {% for group in form.groups %}
+  <fieldset class="panel" id="panel-{{ group.id }}">
+    <legend>{{ group.title }}</legend>
+    {% for s in group.services %}
+    <div class="service" data-service="{{ s.id }}" data-pending="{{ 'true' if s.pending else 'false' }}"
+         data-fields="{{ s.fields_attr }}" data-required="{{ s.required_attr }}"
+         data-core="{{ s.core_attr }}" data-min-fields="{{ s.min_fields }}"
+         data-min-core="{{ s.min_core }}" data-binary-sex="{{ 'true' if s.binary_sex else 'false' }}">
+      <div class="service-head">
+        <label class="toggle">
+          <input type="checkbox" name="services" value="{{ s.id }}"{% if s.checked %} checked{% endif %}>
+          <span>{{ s.title }}</span>
+        </label>
+        {% if s.pending %}
+        <span class="badge badge-pending" data-badge>Pending Model (Schema Ready)</span>
+        {% else %}
+        <span class="badge" data-badge></span>
+        {% endif %}
+      </div>
+      {% if s.id == "ckd" %}
+      <p class="hint" data-hint hidden>Five fields are enough to run, but adding lab values (hemoglobin, creatinine, albumin…) gives a better-supported estimate.</p>
+      {% endif %}
+      <details{% if s.open %} open{% endif %}>
+        <summary>{{ s.own_count }} specific field{{ "" if s.own_count == 1 else "s" }}{% if s.shared %} · {{ s.shared | length }} from profile{% endif %}{% if s.pending %} · optional{% endif %}</summary>
+        {% if s.shared %}
+        <p class="panel-note">From the shared profile: {{ s.shared | join(", ") }}.</p>
+        {% endif %}
+        {% if s.id == "liver_covid" %}
+        <p class="panel-note">Describes patients already diagnosed with liver cancer, including follow-up. Off unless you tick it.</p>
+        {% endif %}
+        {% for section in s.sections %}
+          {% if section.title %}
+          <details class="subsection"{% if s.open %} open{% endif %}>
+            <summary>{{ section.title }} <em>graded 0–3</em></summary>
+            <div class="fields fields-compact">{% for f in section.fields %}{{ field(f, True) }}{% endfor %}</div>
+          </details>
+          {% else %}
+          <div class="fields">{% for f in section.fields %}{{ field(f) }}{% endfor %}</div>
+          {% endif %}
+        {% endfor %}
+      </details>
+    </div>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+
+  <div class="run-bar">
+    <button type="submit" id="run-button" class="run">Run Multi-Disease Assessment</button>
+    <span class="htmx-indicator" id="run-indicator"><span class="spinner"></span>Scoring and explaining…</span>
+  </div>
+</form>

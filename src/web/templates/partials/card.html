@@ -1,0 +1,59 @@
+{% macro card(c) %}
+{% if c.status == "ready" %}
+<article class="card card-{{ c.kind }}{% if c.band %} band-{{ c.band }}{% endif %}" data-card="{{ c.id }}" data-status="{{ c.status }}">
+  <header>
+    <h3>{{ c.title }}</h3>
+    {% if c.band %}<span class="pill pill-{{ c.band }}">{{ c.band | capitalize }}</span>
+    {% else %}<span class="pill pill-subtype">Subtype</span>{% endif %}
+  </header>
+  <p class="prediction">{{ c.label }}</p>
+  <div class="probability"><b>{{ c.percent }}%</b><span>{{ c.caption }}</span></div>
+  <div class="gauge" role="img" aria-label="{{ c.caption }} {{ c.percent }} percent">
+    <span class="gauge-fill" style="width: {{ c.percent }}%"></span>
+    {% if c.threshold_percent is not none %}<span class="gauge-mark" style="left: {{ c.threshold_percent }}%"></span>{% endif %}
+  </div>
+  {% if c.threshold_text %}<p class="meta">{{ c.threshold_text }}{% if c.band_text %} · {{ c.band_text }}{% endif %}</p>{% endif %}
+  {% if c.badges %}
+  <ul class="flags">{% for badge in c.badges %}<li>{{ badge }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if c.note %}<p class="note">{{ c.note }}</p>{% endif %}
+  {% if c.explanations %}
+  <div class="shap">
+    <div class="shap-head">
+      <h4>Top contributors (SHAP)</h4>
+      <p class="legend"><span class="key key-neg"></span>{{ c.legend[1] }}<span class="key key-pos"></span>{{ c.legend[0] }}</p>
+    </div>
+    <ul>
+      {% for bar in c.explanations %}
+      <li class="shap-row {{ 'pos' if bar.positive else 'neg' }}" title="{{ bar.direction }}: {{ bar.points }} percentage points">
+        <span class="shap-name">{{ bar.label }} <em>{{ bar.value }}</em></span>
+        <span class="shap-track"><span class="shap-bar" style="width: {{ bar.width }}%"></span></span>
+        <span class="shap-points">{{ bar.points }}<span class="sr-only"> {{ bar.direction }}</span></span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="meta">Change in probability, in percentage points.</p>
+  </div>
+  {% else %}
+  <p class="meta">No SHAP explanation is available for this result.</p>
+  {% endif %}
+  {% if c.missing %}
+  <details class="meta"><summary>{{ c.missing | length }} field{{ "" if c.missing | length == 1 else "s" }} not provided</summary>{{ c.missing | join(", ") }}</details>
+  {% endif %}
+</article>
+{% elif c.status == "pending_model" %}
+<article class="card card-pending" data-card="{{ c.id }}" data-status="{{ c.status }}">
+  <header><h3>{{ c.title }}</h3><span class="pill pill-pending">Pending model</span></header>
+  <p>The 21-field schema and the preprocessing pipeline (<code>src/diabetes/preprocessing.py</code>) are ready. Dropping a trained <code>.joblib</code> into <code>models/</code> activates this card automatically.</p>
+</article>
+{% else %}
+<article class="card card-skipped" data-card="{{ c.id }}" data-status="{{ c.status }}">
+  <header><h3>{{ c.title }}</h3><span class="pill pill-skipped">Skipped</span></header>
+  {% if c.note %}<p>{{ c.note }}</p>{% endif %}
+  {% if c.missing %}
+  <p class="meta">{{ "Fields not yet provided" if c.id == "ckd" else "Missing required fields" }}:</p>
+  <ul class="missing">{% for name in c.missing %}<li>{{ name }}</li>{% endfor %}</ul>
+  {% endif %}
+</article>
+{% endif %}
+{% endmacro %}

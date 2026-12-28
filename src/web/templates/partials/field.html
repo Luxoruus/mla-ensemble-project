@@ -1,0 +1,15 @@
+{% macro field(f, compact=False) %}
+<label class="field{% if compact %} field-compact{% endif %}">
+  <span class="field-label">{{ f.label }}{% if f.unit and not compact %} <em>{{ f.unit }}</em>{% endif %}</span>
+  {% if f.options %}
+  <select name="{{ f.name }}">
+    <option value="">—</option>
+    {% for value, text in f.options %}
+    <option value="{{ value }}"{% if f.value == value %} selected{% endif %}>{{ text }}</option>
+    {% endfor %}
+  </select>
+  {% else %}
+  <input type="text" inputmode="decimal" name="{{ f.name }}" value="{{ f.value }}">
+  {% endif %}
+</label>
+{% endmacro %}
