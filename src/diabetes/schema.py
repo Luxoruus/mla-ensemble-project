@@ -1,4 +1,4 @@
-"""Write models/diabetes_web_schema.json: python -m src.diabetes.schema"""
+"""Placeholder schema without a model. src/diabetes/export.py writes the schema of the real one."""
 
 from src.diabetes.preprocessing import FEATURES
 from src.diseases.export import write_schema

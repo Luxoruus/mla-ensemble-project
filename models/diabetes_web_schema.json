@@ -1,7 +1,7 @@
 {
   "diabetes": {
     "dataset": "DB1-DB4 (v3 harmonization)",
-    "best_model": null,
+    "best_model": "XGBoost",
     "probability_type": "model",
     "artifact_path": "models/diabetes_service_best_pipeline.joblib",
     "background_path": "models/diabetes_xai_background.joblib",
@@ -12,7 +12,11 @@
         "allowed_values": null,
         "label": "Age",
         "unit": "years",
-        "required": true
+        "required": true,
+        "train_range": [
+          0.08,
+          92
+        ]
       },
       {
         "name": "sex",
@@ -46,7 +50,11 @@
         "allowed_values": null,
         "label": "Body mass index",
         "unit": "kg/m2",
-        "required": true
+        "required": true,
+        "train_range": [
+          10.01,
+          98
+        ]
       },
       {
         "name": "waist_hip_ratio",
@@ -54,7 +62,11 @@
         "allowed_values": null,
         "label": "Waist/hip ratio",
         "unit": "",
-        "required": false
+        "required": false,
+        "train_range": [
+          0.6818181818181818,
+          1.1428571428571428
+        ]
       },
       {
         "name": "hypertension",
@@ -131,7 +143,11 @@
         "allowed_values": null,
         "label": "Pregnancies",
         "unit": "",
-        "required": false
+        "required": false,
+        "train_range": [
+          0,
+          17
+        ]
       },
       {
         "name": "diabetes_pedigree",
@@ -139,7 +155,11 @@
         "allowed_values": null,
         "label": "Diabetes pedigree score",
         "unit": "",
-        "required": false
+        "required": false,
+        "train_range": [
+          0.078,
+          2.42
+        ]
       },
       {
         "name": "systolic_bp",
@@ -147,7 +167,11 @@
         "allowed_values": null,
         "label": "Systolic blood pressure",
         "unit": "mm Hg",
-        "required": false
+        "required": false,
+        "train_range": [
+          90,
+          250
+        ]
       },
       {
         "name": "diastolic_bp",
@@ -155,7 +179,11 @@
         "allowed_values": null,
         "label": "Diastolic blood pressure",
         "unit": "mm Hg",
-        "required": false
+        "required": false,
+        "train_range": [
+          24,
+          124
+        ]
       },
       {
         "name": "glucose",
@@ -163,7 +191,11 @@
         "allowed_values": null,
         "label": "Blood glucose",
         "unit": "mg/dL",
-        "required": false
+        "required": false,
+        "train_range": [
+          44,
+          371
+        ]
       },
       {
         "name": "insulin",
@@ -171,7 +203,11 @@
         "allowed_values": null,
         "label": "Insulin",
         "unit": "\u00b5U/mL",
-        "required": false
+        "required": false,
+        "train_range": [
+          14,
+          744
+        ]
       },
       {
         "name": "skin_thickness",
@@ -179,7 +215,11 @@
         "allowed_values": null,
         "label": "Triceps skin fold",
         "unit": "mm",
-        "required": false
+        "required": false,
+        "train_range": [
+          7,
+          63
+        ]
       },
       {
         "name": "total_chol",
@@ -187,7 +227,11 @@
         "allowed_values": null,
         "label": "Total cholesterol",
         "unit": "mg/dL",
-        "required": false
+        "required": false,
+        "train_range": [
+          78,
+          443
+        ]
       },
       {
         "name": "hdl",
@@ -195,7 +239,11 @@
         "allowed_values": null,
         "label": "HDL cholesterol",
         "unit": "mg/dL",
-        "required": false
+        "required": false,
+        "train_range": [
+          12,
+          118
+        ]
       },
       {
         "name": "chol_hdl_ratio",
@@ -203,7 +251,11 @@
         "allowed_values": null,
         "label": "Cholesterol/HDL ratio",
         "unit": "",
-        "required": false
+        "required": false,
+        "train_range": [
+          1.5,
+          19.2999992371
+        ]
       }
     ],
     "threshold": 0.5,
@@ -211,7 +263,13 @@
       "moderate": 0.3,
       "high": 0.7
     },
-    "metrics": null,
+    "metrics": {
+      "test_auc": 0.8968,
+      "test_acc": 0.8825,
+      "test_recall": 0.3838,
+      "test_precision": 0.7277,
+      "test_f1": 0.5026
+    },
     "reference_rows": []
   }
 }

@@ -86,26 +86,31 @@ def _preset(slug, title, summary, services, rows, *notes) -> Preset:
 def presets() -> dict:
     healthy_services = [s for s in DEFAULT_SERVICES if s != "skin_dermatology"]
     age = ({"age": _row("ckd", 1)[0]["age"]}, [])
+    # Diabetes has no complete held-out row, so only BMI is added, by hand.
+    healthy_bmi, high_bmi = ({"bmi": 22.4}, []), ({"bmi": 34.6}, [])
+    bmi_note = "BMI is an illustrative value, not taken from a dataset row."
     return {p.slug: p for p in [
         _preset(
             "healthy_multi_organ", "Healthy, multi-organ",
-            "Low-risk rows for kidney, stone, liver, heart and skin lesion.",
+            "Low-risk rows for kidney, stone, liver, heart, skin lesion and diabetes.",
             healthy_services,
             [_row("heart", 0), _row("liver_bupa", 0), _row("kidney_stone", 0), _row("ckd", 0),
-             _row("liver_ilpd", 0), _row("skin_lesion", 0)],
+             _row("liver_ilpd", 0), _row("skin_lesion", 0), healthy_bmi],
             "Age and sex come from the heart row, liver enzymes from the BUPA row, urine specific "
             "gravity from the stone row.",
             "Tumour subtype and dermatology differential are left out: neither dataset has "
             "healthy patients.",
+            bmi_note,
         ),
         _preset(
             "high_risk_multi_disease", "High risk, multi-disease",
-            "Disease-positive rows across kidney, stone, liver, heart and skin lesion.",
+            "Disease-positive rows across kidney, stone, liver, heart, skin lesion and diabetes.",
             healthy_services,
             [age, _row("heart", 1), _row("liver_ilpd", 1), _row("kidney_stone", 1),
-             _row("ckd", 1), _row("liver_bupa", 1), _row("skin_lesion", 1)],
+             _row("ckd", 1), _row("liver_bupa", 1), _row("skin_lesion", 1), high_bmi],
             "Age comes from the CKD row, sex from the heart row, liver enzymes from the ILPD row, "
             "urine specific gravity from the stone row.",
+            bmi_note,
         ),
         _preset(
             "kidney", "Kidney",

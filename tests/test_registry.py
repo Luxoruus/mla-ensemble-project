@@ -27,7 +27,7 @@ def reference(service_id, index=-1) -> dict:
 
 def composite() -> dict:
     """One form that satisfies every active service."""
-    patient = {"sex": "male"}
+    patient = {"sex": "male", "bmi": 27.5}  # diabetes has no reference row to take BMI from
     for service_id in ("ckd", "kidney_stone"):
         names = canonical_names(service_id)
         preset = load_schema()[f"{service_id}_service"]["sample_presets"]["high_risk"]
@@ -47,7 +47,7 @@ def results():
 
 def test_statuses(results):
     assert {s: r["status"] for s, r in results.items()} == {
-        **{s: "ready" for s in ACTIVE}, "diabetes": "pending_model"}
+        **{s: "ready" for s in ACTIVE}, "diabetes": "ready"}
 
 
 def test_every_result_follows_the_contract(results):
@@ -73,8 +73,7 @@ def test_kinds_bands_and_probability_types(results):
 
 def test_empty_form_is_skipped_or_pending():
     for r in assess({}, list(SERVICES), explain=False):
-        expected = "pending_model" if r["service_id"] == "diabetes" else "skipped_insufficient_fields"
-        assert r["status"] == expected, r["service_id"]
+        assert r["status"] == "skipped_insufficient_fields", r["service_id"]
         assert r["prediction"] is r["probability"] is r["explanations"] is None
 
 

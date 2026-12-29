@@ -87,9 +87,8 @@ def test_index_and_health(client):
     assert sorted(Page(page.text).services) == sorted(s for s in SERVICES if s != "liver_covid")
 
     health = client.get("/health").json()
-    assert health["services"] == {
-        s: "pending_model" if s == "diabetes" else "ready" for s in SERVICES}
-    assert health["counts"] == {"ready": 8, "pending_model": 1, "total": 9}
+    assert health["services"] == {s: "ready" for s in SERVICES}
+    assert health["counts"] == {"ready": 9, "pending_model": 0, "total": 9}
 
 
 def test_every_input_of_every_service_is_on_the_form(client):
@@ -102,7 +101,7 @@ def test_panel_defaults(client):
     text = client.get("/").text
     assert "Recorded Liver Cancer Case Analysis (HCC vs. ICC — Not Screening)" in text
     assert "Clinical Signs (11)" in text and "Biopsy Findings (22)" in text
-    assert "Pending Model (Schema Ready)" in text
+    assert "Pending Model (Schema Ready)" not in text
     assert "liver_covid" not in Page(text).services
     assert not re.search(r"<details[^>]* open", text)  # everything starts collapsed
 
@@ -153,9 +152,6 @@ def test_preset_assessment(client, slug):
     shown = run_preset(client, slug)
     assert sorted(shown) == sorted(presets()[slug].services)
     for service_id, (status, card) in shown.items():
-        if service_id == "diabetes":
-            assert status == "pending_model"
-            continue
         assert status == "ready", service_id
         assert card.count('class="shap-row') >= 1
         assert ("card-subtype" in card) == (service_id in SUBTYPES)
@@ -288,10 +284,11 @@ def test_skipped_card_lists_the_missing_fields(client):
 
 # ---------------------------------------------------------------- diabetes
 
-def test_diabetes_card_is_pending_by_default(client):
-    response = submit(client, {"age": "50", "services": ["diabetes"]})
+def test_diabetes_card_is_live_by_default(client):
+    response = submit(client, {"age": "50", "sex": "female", "bmi": "31",
+                               "services": ["diabetes"]})
     status, card = cards(response.text)["diabetes"]
-    assert status == "pending_model" and "src/diabetes/preprocessing.py" in card
+    assert status == "ready" and 'class="shap-row' in card
 
 
 def test_diabetes_card_activates_when_a_model_appears(client, tmp_path, monkeypatch):
